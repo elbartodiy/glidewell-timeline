@@ -104,7 +104,7 @@
   .lib .lrow .bar i{display:block;height:100%;background:var(--red)}
   .lib .lrow button{font-size:12px;padding:3px 10px}
   .lib .list{max-height:420px;overflow:auto;margin-top:12px}
-  .chip.st{display:inline-flex;align-items:center;gap:7px}.chip.st b{margin:0}
+  .chip.wst{display:inline-flex;align-items:center;gap:7px}.chip.wst b{margin:0}
   .chips .clabel{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
   .lib .stores .lrow .p{line-height:1.6}
   .lib h4{margin:22px 0 0;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -452,8 +452,8 @@
       if(where.f&&!F.some(function(x){return x.key===where.f}))where={a:1,s:1};
       var fs=where.f&&F.filter(function(x){return x.key===where.f})[0];
       var h='<span class="clabel">'+T('Search in')+'</span>';
-      if(A.length)h+='<button class="chip st'+(!where.f&&where.a?' on':'')+'" data-w="a" title="'+T('Interviews and the VHS archive')+'">'+T('Archive')+'<b>'+sum(A)+'</b></button>';
-      if(S.length)h+='<button class="chip st'+(!where.f&&where.s?' on':'')+'" data-w="s" title="'+esc(S.map(function(x){return x.key}).join('\n'))+'">'+T('Stock')+'<b>'+sum(S)+'</b></button>';
+      if(A.length)h+='<button class="chip wst'+(!where.f&&where.a?' on':'')+'" data-w="a" title="'+T('Interviews and the VHS archive')+'">'+T('Archive')+'<b>'+sum(A)+'</b></button>';
+      if(S.length)h+='<button class="chip wst'+(!where.f&&where.s?' on':'')+'" data-w="s" title="'+esc(S.map(function(x){return x.key}).join('\n'))+'">'+T('Stock')+'<b>'+sum(S)+'</b></button>';
       h+='<button class="chip fsel'+(fs?' on':'')+'" data-w="f" title="'+esc(fs?fs.key:T('A folder that is neither the archive nor the stock'))+'">'+(fs?esc(fs.name)+'<b>'+fs.rows+'</b>':T('Folders'))+'<span class="car">▾</span></button>';
       $('chips').innerHTML=h;$('chips2').innerHTML='';if(!$('fpop').hidden)fpop();return;
     }
