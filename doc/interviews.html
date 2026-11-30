@@ -15,8 +15,24 @@
   .qbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 17px/1.2 var(--body);padding:15px 0;border-radius:0}
   .qbox input::placeholder{color:var(--muted-dim)}
   .qbox .cnt{font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dim);white-space:nowrap}
-  .ctlrow{margin-top:12px}
-  #mchips,#fchips{margin-bottom:8px}
+  .ctlrow{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;position:relative}
+  .seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.03)}
+  .seg button{display:inline-block;border:0;background:none;color:var(--muted);font:400 13px var(--body);padding:6px 16px;border-radius:999px;cursor:pointer;box-shadow:none}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{background:var(--red);color:#fff;box-shadow:0 0 14px -4px var(--red)}
+  .chips.inrow{flex-wrap:nowrap;align-items:center}
+  #meanSw{margin-left:auto}
+  .chip.fsel{display:inline-flex;align-items:center;gap:7px}.chip.fsel .car{font-size:10px;opacity:.7}
+  .fpop{position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(520px,100%);background:var(--panel);border:1px solid var(--line-strong);border-radius:14px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .fpop .fr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer}
+  .fpop .fr:hover,.fpop .fr.on{background:rgba(255,255,255,.06)}
+  .fpop .fr .nm{color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fpop .fr .pa{grid-column:1/-1;font:400 11px var(--mono);color:var(--muted-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-6px}
+  .fpop .fr .me{font:400 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .fpop .fr .x{border:0;background:none;color:var(--muted);font-size:16px;padding:2px 8px;cursor:pointer;box-shadow:none}.fpop .fr .x:hover{color:#ff8a8a}
+  .fpop .em{padding:12px 10px;color:var(--muted);font-size:13px}
+  .fpop .add{display:block;width:100%;text-align:left;margin-top:4px;border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;background:none;color:var(--ink);font:500 13px var(--body);padding:12px 10px 8px;cursor:pointer;box-shadow:none}
+  .fpop .add:hover{color:var(--red)}
   .chip.fold{max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .chip.fold i{font-style:normal;margin-left:8px;opacity:.7}
   .label.src-img{color:#c9a7ff;border-color:rgba(201,167,255,.35)}
@@ -138,11 +154,10 @@
     <div class="search">
       <div class="qbox"><input id="q" type="search" autocomplete="off"><span class="cnt" id="cnt"></span></div>
       <div class="ctlrow">
-        <div class="chips" id="mchips"></div>
-        <div class="chips" id="fchips"></div>
-        <div class="chips" id="chips"></div>
+        <div class="seg" id="mchips"></div>
+        <div class="chips inrow" id="chips"></div>
         <label class="swl" id="meanSw"><button class="sw" type="button"><i></i></button><span data-t="Also by meaning">Also by meaning</span></label>
-        <label class="swl" id="ruSw"><button class="sw" type="button"><i></i></button><span data-t="Russian translation">Russian translation</span></label>
+        <div class="fpop" id="fpop" hidden></div>
       </div>
       <div class="chips" id="chips2"></div>
       <div class="status" id="status"></div>
@@ -177,7 +192,7 @@
   var $=function(id){return document.getElementById(id)};
   // ---- язык EN/RU (Film Desk: каждый экран работает на двух языках) ----
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  var footFn=function(){}, LANG=ls('finder_lang')==='ru'?'ru':'en', showRu=ls('finder_ru')==='1', showMeaning=ls('finder_meaning')!=='0', media=ls('finder_media')||'', folder=ls('finder_folder')||'', stores=(function(){try{return JSON.parse(ls('finder_stores')||'[]')||[]}catch(e){return[]}})();   // '' всё, 'sound' звук, 'image' изображение
+  var footFn=function(){}, LANG=ls('finder_lang')==='ru'?'ru':'en', showRu=false, showMeaning=ls('finder_meaning')!=='0', media=ls('finder_media')||'', folder='', where=(function(){try{return JSON.parse(ls('finder_where')||'null')||{a:1,s:1}}catch(e){return{a:1,s:1}}})();   // '' всё, 'sound' звук, 'image' изображение
   var EN={libDo:'Add a folder with videos: every folder inside it too. The app analyses speech, shots and text on screen and keeps everything in the work folder, never next to the videos.',
     sub:'Interviews and the company archive in one search, by words and by meaning. Every result gives the file and the timecode.',
     loadDo:'Choose the index folder on the drive. Transcripts and thumbnails live there, not on this site.',
@@ -216,7 +231,9 @@
     'Folder:':'Папка:','Search only inside a folder':'Искать только внутри папки','Browse …':'Обзор …','Search everywhere':'Искать везде','videos':'видео',
     'No analysed videos in this folder. Add it in the Video library.':'В этой папке нет разобранных видео. Добавь её в библиотеке видео.',
     'No analysed videos in this folder.':'В этой папке нет разобранных видео.',
-    'Video library':'Хранилища','Storages':'Хранилища','Search in':'Где ищем','Interviews and the VHS archive':'Интервью и VHS-архив','Check folder':'Проверить папку','New storage':'Новое хранилище','Videos':'Видео','of':'из','checked':'проверено','folder not found':'папка не найдена','Checking …':'Проверяю …','new':'новых','already analysed':'уже разобрано',
+    'Video library':'Хранилища','Storages':'Хранилища','Search in':'Где ищем','Where it shows in the search':'Где оно в поиске: Сток или Папки','New stock':'Новый сток','Stock':'Сток','Folders':'Папки','A folder that is neither the archive nor the stock':'Папка, которая не архив и не сток','analysing':'разбирается','Delete the index':'Удалить индекс','No analysed folders yet.':'Разобранных папок пока нет.','Analyse a folder …':'Разобрать папку …','Folder to analyse':'Папка для разбора',
+    'Delete the index of this folder? The folder and its videos stay where they are; it will be as if it was never analysed.':'Удалить индекс этой папки? Сама папка и видео останутся на месте, будто её никогда не разбирали.',
+    'This folder is still being analysed:':'Папка ещё разбирается:','Results appear as its videos are done.':'Результаты появятся по мере разбора.','Interviews and the VHS archive':'Интервью и VHS-архив','Check folder':'Проверить папку','New storage':'Новое хранилище','Videos':'Видео','of':'из','checked':'проверено','folder not found':'папка не найдена','Checking …':'Проверяю …','new':'новых','already analysed':'уже разобрано',
     'Remove this storage from the search? The videos stay where they are; only their analysis is removed.':'Убрать хранилище из поиска? Сами видео остаются на месте, удаляется только их разбор.','Index for other apps':'Индекс для других программ','exported':'выгружено','files':'файлов','after analysis':'выгрузится после разбора','Export now':'Выгрузить сейчас','Show':'Показать','Exporting …':'Выгружаю …','describing shots':'описываю планы','Work folder:':'Рабочая папка:','Add a folder':'Добавить папку','Add files':'Добавить файлы',
     'Find moved files':'Найти перемещённые файлы','Pause analysis':'Пауза анализа','Resume analysis':'Продолжить анализ','Change work folder':'Сменить рабочую папку',
     'videos':'видео','analysed':'разобрано','in queue':'в очереди','not found':'не найдено','errors':'ошибок',
@@ -235,12 +252,11 @@
     $('q').placeholder=T('placeholder');$('badge').textContent=T('Index folder needed');
   }
   function paintSw(id,on){var sw=$(id);sw.classList.toggle('is-on',on);sw.querySelector('.sw').classList.toggle('on',on)}
-  function paintRu(){paintSw('ruSw',showRu);paintSw('meanSw',showMeaning);
+  function paintRu(){paintSw('meanSw',showMeaning);
     document.querySelectorAll('#res .ru').forEach(function(d){d.hidden=!showRu})}
   function showLoader(){$('loader').hidden=false;$('app').hidden=true;$('badge').hidden=false}
   function showApp(){$('loader').hidden=true;$('app').hidden=false;$('badge').hidden=true}
   $('lang').onclick=function(){LANG=LANG==='ru'?'en':'ru';ls('finder_lang',LANG);applyLang();if(!$('app').hidden){chips();run();footFn()}};
-  $('ruSw').onclick=function(e){e.preventDefault();showRu=!showRu;ls('finder_ru',showRu?'1':'0');paintRu()};
   $('meanSw').onclick=function(e){e.preventDefault();showMeaning=!showMeaning;ls('finder_meaning',showMeaning?'1':'0');paintRu();if(!$('app').hidden)run()};
   $('pick').onclick=function(){$('file').click()};
   applyLang();paintRu();
@@ -420,29 +436,26 @@
     return '<div class="strip">'+S.shots.map(function(x,i){return '<div class="s'+(i===best?' cur':'')+'" data-tc="'+hmsj(x[0])+'" title="'+T('Play from')+' '+hmsj(x[0])+'"><img alt="" loading="lazy" data-th="'+esc(r.aid+'/'+x[1])+'"><span class="ttc">'+hmsj(x[0])+'</span></div>'}).join('')+'</div>';
   }
 
-  function mchips(){var h='';[['','Everything'],['sound','Sound'],['image','Image']].forEach(function(c){h+='<button class="chip'+(media===c[0]?' on':'')+'" data-m="'+c[0]+'">'+T(c[1])+'</button>'});$('mchips').innerHTML=h}
-  $('mchips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;media=b.getAttribute('data-m');ls('finder_media',media);mchips();run()};
+  function mchips(){var h='';[['','Everything'],['sound','Sound'],['image','Image']].forEach(function(c){h+='<button type="button" class="'+(media===c[0]?'on':'')+'" data-m="'+c[0]+'">'+T(c[1])+'</button>'});$('mchips').innerHTML=h}
+  $('mchips').onclick=function(e){var b=e.target.closest('button');if(!b)return;media=b.getAttribute('data-m');ls('finder_media',media);mchips();run()};
   // ---- папка: искать только внутри выбранной папки (и всех вложенных), пока не вернёшься к общему поиску ----
   // выбор — системным окном «Обзор» (приложение или сервер на этом Mac); выбор запоминается между поисками и запусками
   var FROOT='';
   function relF(p){return FROOT&&p.indexOf(FROOT)===0?p.slice(FROOT.length):p}
   function fname(p){var r=p.replace(/[\\/]+$/,'');return r.split(/[\\/]/).pop()||r}
-  function fchips(){if(!serverMode){$('fchips').innerHTML='';return}
-    $('fchips').innerHTML='<button class="chip fold'+(folder?' on':'')+'" id="fbtn" title="'+esc(folder?folder:T('Search only inside a folder'))+'">'+T('Folder:')+' '+(folder?esc(fname(folder)):T('Browse …'))+'</button>'+(folder?'<button class="chip" id="fclr" title="'+T('Search everywhere')+'">× '+T('Search everywhere')+'</button>':'')}
-  function setFolder(f){folder=f||'';ls('finder_folder',folder);fchips();run()}
-  function browse(){
-    if(APP){APP.pickFolders(T('Search only inside a folder')).then(function(p){if(p&&p[0])setFolder(p[0])});return}
-    fetch(SERVER+'/api/pick-folder').then(function(x){return x.json()}).then(function(d){if(d.path)setFolder(d.path);else if(d.error)toast(d.error)});
-  }
-  $('fchips').onclick=function(e){if(e.target.id==='fbtn')browse();if(e.target.id==='fclr')setFolder('')};
+  function fchips(){}
   function chips(){
     mchips();fchips();
     if(serverMode){
-      // где ищем: старый архив и каждая папка-хранилище из библиотеки; кнопки включаются по отдельности, обе включены = везде (Эльдар 30.11)
-      var SS=SV.stores||[];stores=stores.filter(function(k){return SS.some(function(x){return x.key===k})});
-      var h='<span class="clabel">'+T('Search in')+'</span>';SS.forEach(function(x){var on=!stores.length||stores.indexOf(x.key)>=0;
-        h+='<button class="chip st'+(on?' on':'')+'" data-k="'+esc(x.key)+'" title="'+esc(x.key==='archive'?T('Interviews and the VHS archive'):x.key)+'">'+(on?'✓ ':'')+esc(x.key==='archive'?T('Archive'):x.name)+'<b>'+x.rows+'</b></button>'});
-      $('chips').innerHTML=SS.length>1?h:'';$('chips2').innerHTML='';return;
+      // где ищем (Эльдар 30.11): Архив и Сток включаются по отдельности (оба = везде); «Папки ▾» — одна разобранная папка, которая не сток и не архив
+      var SS=SV.stores||[],G=function(k){return SS.filter(function(x){return x.kind===k})},sum=function(a){return a.reduce(function(n,x){return n+x.rows},0)},A=G('archive'),S=G('stock'),F=G('folder');
+      if(where.f&&!F.some(function(x){return x.key===where.f}))where={a:1,s:1};
+      var fs=where.f&&F.filter(function(x){return x.key===where.f})[0];
+      var h='<span class="clabel">'+T('Search in')+'</span>';
+      if(A.length)h+='<button class="chip st'+(!where.f&&where.a?' on':'')+'" data-w="a" title="'+T('Interviews and the VHS archive')+'">'+T('Archive')+'<b>'+sum(A)+'</b></button>';
+      if(S.length)h+='<button class="chip st'+(!where.f&&where.s?' on':'')+'" data-w="s" title="'+esc(S.map(function(x){return x.key}).join('\n'))+'">'+T('Stock')+'<b>'+sum(S)+'</b></button>';
+      h+='<button class="chip fsel'+(fs?' on':'')+'" data-w="f" title="'+esc(fs?fs.key:T('A folder that is neither the archive nor the stock'))+'">'+(fs?esc(fs.name)+'<b>'+fs.rows+'</b>':T('Folders'))+'<span class="car">▾</span></button>';
+      $('chips').innerHTML=h;$('chips2').innerHTML='';if(!$('fpop').hidden)fpop();return;
     }
     var n={interview:0,archive:0},cnt={};
     rows.forEach(function(r){n[r.source]=(n[r.source]||0)+1;if(r.source==='interview')cnt[r.person]=(cnt[r.person]||0)+1});
@@ -455,11 +468,32 @@
     $('chips2').innerHTML=h2;
   }
   $('chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;
-    if(serverMode){var k=b.getAttribute('data-k'),all=(SV.stores||[]).map(function(x){return x.key}),cur=stores.length?stores.slice():all.slice(),i=cur.indexOf(k);
-      if(i>=0)cur.splice(i,1);else cur.push(k);stores=!cur.length||cur.length===all.length?[]:cur;ls('finder_stores',JSON.stringify(stores));chips();run();return}
+    if(serverMode){var w=b.getAttribute('data-w');
+      if(w==='f'){$('fpop').hidden?fpop():($('fpop').hidden=true);return}
+      if(where.f)where={a:w==='a'?1:0,s:w==='s'?1:0};else{var nw={a:where.a,s:where.s};nw[w]=nw[w]?0:1;if(!nw.a&&!nw.s)return;where=nw}
+      ls('finder_where',JSON.stringify(where));chips();run();return}
     source=b.getAttribute('data-s');person='';chips();run()};
   // логотип — начало Finder (пустой поиск, наверх); ссылки на таймлайн нет (Эльдар 30.11)
   $('home').onclick=function(e){e.preventDefault();$('q').value='';run();window.scrollTo(0,0);$('q').focus()};
+  // список «Папки»: выбрать разобранную папку, разобрать новую (любую на компьютере), удалить индекс (сама папка остаётся)
+  function storeKeys(){var SS=(SV&&SV.stores)||[];if(where.f)return[where.f];return SS.filter(function(x){return(x.kind==='archive'&&where.a)||(x.kind==='stock'&&where.s)}).map(function(x){return x.key})}
+  function fpop(){var F=((SV&&SV.stores)||[]).filter(function(x){return x.kind==='folder'}),h='';
+    F.forEach(function(x){h+='<div class="fr'+(where.f===x.key?' on':'')+'" data-f="'+esc(x.key)+'"><span class="nm">'+esc(x.name)+'</span><span class="me">'+(x.done<x.videos?T('analysing')+' '+x.done+'/'+x.videos:x.videos+' '+T('videos'))+'</span><button type="button" class="x" data-x="'+esc(x.key)+'" title="'+T('Delete the index')+'">×</button><span class="pa">'+esc(x.key)+'</span></div>'});
+    if(!F.length)h='<div class="em">'+T('No analysed folders yet.')+'</div>';
+    $('fpop').innerHTML=h+'<button type="button" class="add" data-add="1">+ '+T('Analyse a folder …')+'</button>';
+    var fb=document.querySelector('[data-w="f"]'),row=$('fpop').parentNode.getBoundingClientRect(),bx=fb?fb.getBoundingClientRect():row;
+    $('fpop').style.left=Math.max(0,Math.min(bx.left-row.left,row.width-Math.min(520,row.width)))+'px';$('fpop').style.top=(bx.bottom-row.top+8)+'px';$('fpop').hidden=false}
+  function refreshSV(cb){fetch(SERVER+'/api/status').then(function(x){return x.json()}).then(function(st){SV=st;chips();footFn();if(cb)cb()})}
+  $('fpop').onclick=function(e){var x=e.target.closest('[data-x]'),r=e.target.closest('[data-f]'),ad=e.target.closest('[data-add]');e.stopPropagation();
+    if(x){var k=x.getAttribute('data-x');if(!confirm(T('Delete the index of this folder? The folder and its videos stay where they are; it will be as if it was never analysed.')+'\n\n'+k))return;
+      post('remove-store',{root:k}).then(function(){if(where.f===k){where={a:1,s:1};ls('finder_where',JSON.stringify(where))}refreshSV(function(){fpop();run()})});return}
+    if(r){where={f:r.getAttribute('data-f')};ls('finder_where',JSON.stringify(where));$('fpop').hidden=true;chips();run();return}
+    if(ad){var go=function(p){if(!p)return;post('add',{paths:[p],kind:'folder'}).then(function(res){toast(T('added')+' '+res.added+(res.known?', '+T('already in the library')+' '+res.known:''));
+        where={f:p.replace(/[\\/]+$/,'')};ls('finder_where',JSON.stringify(where));$('fpop').hidden=true;refreshSV(run);if(APP)libPoll()})};
+      if(APP)APP.pickFolders(T('Folder to analyse')).then(function(p){go(p&&p[0])});
+      else fetch(SERVER+'/api/pick-folder').then(function(x){return x.json()}).then(function(d){go(d.path)})}};
+  document.addEventListener('click',function(e){if(!$('fpop').hidden&&!e.target.closest('#fpop')&&!e.target.closest('[data-w="f"]'))$('fpop').hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fpop').hidden=true});
   $('chips2').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;person=b.getAttribute('data-p');chips();run()};
 
   var lastQ=null,runId=0,noAuto=false,ctl=null;
@@ -485,9 +519,11 @@
     try{history.replaceState(null,'',q?('#q='+encodeURIComponent(q)+(person?'&p='+encodeURIComponent(person):'')):location.pathname)}catch(e){}
     if(serverMode){
       if(!q){$('cnt').textContent='';$('res').innerHTML='';status('');return}
+      var fsel=where.f&&((SV.stores||[]).filter(function(x){return x.key===where.f})[0]);
+      if(fsel&&!fsel.done){$('cnt').textContent='';$('res').innerHTML='<div class="empty">'+T('This folder is still being analysed:')+' '+fsel.done+'/'+fsel.videos+'. '+T('Results appear as its videos are done.')+'</div>';status('');return}
       status(T('Searching …'));
       if(ctl)ctl.abort();ctl=window.AbortController?new AbortController():null;
-      var url=SERVER+'/api/search?q='+encodeURIComponent(q)+(stores.length?'&stores='+encodeURIComponent(stores.join('|')):'')+'&source='+encodeURIComponent(source)+'&person='+encodeURIComponent(person)+'&meaning='+(showMeaning?1:0)+'&media='+media+(folder?'&folder='+encodeURIComponent(folder):'')+(noAuto?'&auto=0':'');
+      var url=SERVER+'/api/search?q='+encodeURIComponent(q)+'&stores='+encodeURIComponent(storeKeys().join('|'))+'&source='+encodeURIComponent(source)+'&person='+encodeURIComponent(person)+'&meaning='+(showMeaning?1:0)+'&media='+media+(folder?'&folder='+encodeURIComponent(folder):'')+(noAuto?'&auto=0':'');
       fetch(url,ctl?{signal:ctl.signal}:{}).then(function(x){return x.json().then(function(d){if(!x.ok)throw new Error(d.error||x.status);return d})}).then(function(d){
         if(id!==runId||d.stale)return;
         if(folder&&d.infolder===0){$('cnt').textContent='';$('res').innerHTML='<div class="empty">'+T(APP?'No analysed videos in this folder. Add it in the Video library.':'No analysed videos in this folder.')+'</div>';status('');return}
@@ -568,14 +604,14 @@
     var d=LIBS,c=d.counts,h='<h3>'+T('Storages')+'</h3><div class="do">'+T('libDo')+'</div>'+
       '<p class="hint">'+T('Work folder:')+' <code>'+esc(d.lib)+'</code> <button class="ghost" data-l="lib">'+T('Change work folder')+'</button></p><div class="list stores">';
     (d.stores||[]).forEach(function(x){var k=x.counts,ex=x.export;
-      h+='<div class="lrow"><span class="n">'+esc(x.name)+'</span><span class="st">'+
+      h+='<div class="lrow"><span class="n">'+esc(x.name)+' <button class="ghost" data-l="kind" data-root="'+esc(x.root)+'" data-kind="'+(x.kind==='stock'?'folder':'stock')+'" title="'+T('Where it shows in the search')+'">'+T(x.kind==='stock'?'Stock':'Folders')+' ⇄</button></span><span class="st">'+
         '<button class="ghost" data-l="check" data-root="'+esc(x.root)+'">'+T('Check folder')+'</button>'+
         (x.exists?'<button class="ghost" data-l="rstore" data-root="'+esc(x.root)+'">'+T('Show')+'</button>':'')+
         '<button class="ghost" data-l="export" data-root="'+esc(x.root)+'" title="'+T('Index for other apps')+'">'+T('Export now')+'</button>'+
         '<button class="ghost" data-l="unstore" data-root="'+esc(x.root)+'" title="'+T('Remove')+'">×</button></span>'+
         '<span class="p">'+esc(x.root)+(x.exists?'':'  ('+T('folder not found')+')')+'<br>'+k.done+' '+T('analysed')+' '+T('of')+' '+k.all+(k.queued+k.working?', '+(k.queued+k.working)+' '+T('in queue'):'')+(k.error?', '+k.error+' '+T('errors'):'')+(k.missing?', '+k.missing+' '+T('not found'):'')+
         (x.checked?'  ·  '+T('checked')+' '+new Date(x.checked).toLocaleString():'')+(ex&&ex.at?'  ·  '+T('exported')+' '+new Date(ex.at).toLocaleString():'')+'</span></div>'});
-    h+='</div><div class="actbar"><span class="sp" style="flex:1"></span><button class="act ready" data-l="folder">'+T('New storage')+'</button></div>';
+    h+='</div><div class="actbar"><span class="sp" style="flex:1"></span><button class="act ready" data-l="folder">'+T('New stock')+'</button></div>';
     h+='<h4>'+T('Videos')+'</h4><div class="sum"><b>'+c.all+'</b> '+T('videos')+'   <b>'+c.done+'</b> '+T('analysed')+'   <b>'+(c.queued+c.working)+'</b> '+T('in queue')+(c.missing?'   <b>'+c.missing+'</b> '+T('not found'):'')+(c.error?'   <b>'+c.error+'</b> '+T('errors'):'')+'</div><div class="list">';
     d.videos.slice(0,300).forEach(function(v){
       var st=v.missing?'<span class="st miss">'+T('missing')+'</span>':v.status==='working'?'<span class="st">'+T(v.stage||'probe')+' '+v.pct+'%</span>':v.status==='error'?'<span class="st err" title="'+esc(v.err)+'">'+T('error')+' <button class="ghost" data-l="retry" data-id="'+v.id+'">'+T('Retry')+'</button></span>':
@@ -587,16 +623,16 @@
       '<span class="sp" style="flex:1"></span><button class="ghost" data-l="files">'+T('Add files')+'</button></div>';
     $('lib').innerHTML=h;
   }
-  $('lib').onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;var a=b.getAttribute('data-l'),id=b.getAttribute('data-id');
+  $('lib').onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;var a=b.getAttribute('data-l'),id=b.getAttribute('data-id'),root=b.getAttribute('data-root');
     var added=function(r){toast(T('added')+' '+r.added+(r.known?', '+T('already in the library')+' '+r.known:'')+(r.moved?', '+T('moved, found again')+' '+r.moved:''));libPoll()};
-    if(a==='folder')APP.pickFolders().then(function(p){if(p&&p.length)post('add',{paths:p}).then(added)});
+    if(a==='folder')APP.pickFolders().then(function(p){if(p&&p.length)post('add',{paths:p,kind:'stock'}).then(function(r){added(r);refreshSV()})});
+    if(a==='kind')post('kind',{root:root,kind:b.getAttribute('data-kind')}).then(function(){libPoll();refreshSV(run)});
     if(a==='files')APP.pickFiles().then(function(p){if(p&&p.length)post('add',{paths:p}).then(added)});
     if(a==='relink')APP.pickFolders(T('Show the folder where the files are now')).then(function(p){if(p&&p.length)post('relink',{folder:p[0]}).then(function(r){toast(T('found')+' '+r.found+(r.missing?', '+T('still missing')+' '+r.missing:''));libPoll()})});
     if(a==='pause')post('pause',{on:!LIBS.paused}).then(libPoll);
     if(a==='retry')post('retry',{id:id}).then(libPoll);
     if(a==='remove')post('remove',{id:id}).then(libPoll);
     if(a==='lib')APP.changeLibrary();
-    var root=b.getAttribute('data-root');
     if(a==='export'){b.disabled=true;toast(T('Exporting …'));post('export',{root:root}).then(function(r){toast(r.error?T('error'):T('exported')+': '+r.items+' '+T('files'));libPoll()})}
     if(a==='rexp')post('reveal-export',{root:root});
     if(a==='rstore')post('reveal-store',{root:root});
