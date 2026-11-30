@@ -112,7 +112,6 @@
   <div class="nav-right">
     <span class="timer" id="timer"></span>
     <button class="ghost" id="libBtn" hidden data-t="Storages">Storages</button>
-    <a class="ghost" id="back" href="https://elbartodiy.github.io/glidewell-timeline/doc/index.html" data-t="Timeline">Timeline</a>
     <button class="lang" id="lang"><span data-l="en">EN</span><span data-l="ru">RU</span></button>
   </div>
 </div></div><div class="nav-spacer"></div>
@@ -459,7 +458,7 @@
     if(serverMode){var k=b.getAttribute('data-k'),all=(SV.stores||[]).map(function(x){return x.key}),cur=stores.length?stores.slice():all.slice(),i=cur.indexOf(k);
       if(i>=0)cur.splice(i,1);else cur.push(k);stores=!cur.length||cur.length===all.length?[]:cur;ls('finder_stores',JSON.stringify(stores));chips();run();return}
     source=b.getAttribute('data-s');person='';chips();run()};
-  // логотип — начало Finder (пустой поиск, наверх), а не таймлайн; таймлайн — отдельная ссылка справа
+  // логотип — начало Finder (пустой поиск, наверх); ссылки на таймлайн нет (Эльдар 30.11)
   $('home').onclick=function(e){e.preventDefault();$('q').value='';run();window.scrollTo(0,0);$('q').focus()};
   $('chips2').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;person=b.getAttribute('data-p');chips();run()};
 
