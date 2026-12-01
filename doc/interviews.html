@@ -94,7 +94,13 @@
   .nav-right a.ghost:hover{color:#fff}
   /* приложение: библиотека видео и встроенный плеер (только когда страница открыта внутри Glidewell Finder) */
   .nav-right button.ghost{font-size:14px;padding:7px 12px}
-  .lib .lrow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.lab .lterms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.lab h4 .en{font:400 11px var(--mono);color:var(--muted-dim);letter-spacing:0;text-transform:none;margin-left:8px}
+  .lab .ltool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.lab .ltool select{background:transparent;color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;font:13px var(--body)}
+  .lab .lhint,.lab .sub2{font-size:12px;color:var(--muted);margin:10px 0 0}.lab .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:62vh;overflow:auto}
+  .lab .ltile{position:relative;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#000}.lab .ltile img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .lab .ltile .c{font:400 10px var(--mono);color:var(--muted);padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b0b11}
+  .lab .ltile.yes{border-color:#3ecf6e;box-shadow:0 0 10px -3px #3ecf6e}.lab .ltile.no{border-color:#ff5a5a;opacity:.5}.lab .ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lab .ex .ltile{width:110px}
+    .lib .lrow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
   .lib .lrow .n{font-size:14px;color:var(--ink);word-break:break-all}
   .lib .lrow .p{grid-column:1;font:400 11px var(--mono);color:var(--muted-dim);word-break:break-all}
   .lib .lrow .st{grid-row:1/3;grid-column:2;display:flex;gap:8px;align-items:center;font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -127,6 +133,7 @@
   <span class="badge" id="badge" hidden></span>
   <div class="nav-right">
     <span class="timer" id="timer"></span>
+    <button class="ghost" id="labBtn" hidden data-t="Labels">Labels</button>
     <button class="ghost" id="libBtn" hidden data-t="Storages">Storages</button>
     <button class="lang" id="lang"><span data-l="en">EN</span><span data-l="ru">RU</span></button>
   </div>
@@ -140,6 +147,7 @@
   </section>
 
   <div id="lib" class="card lib" hidden></div>
+  <div id="labp" class="card lib lab" hidden></div>
 
   <div id="loader" class="card load" hidden>
     <h3 data-t="Load the index folder">Load the index folder</h3>
@@ -586,11 +594,65 @@
     serverMode=true;SV=st;ROOT=st.root||ROOT;FROOT=st.root||'';showApp();
     footFn=function(){$('foot').textContent=(APP?'':T('Search server on this Mac')+' · ')+st.rows+' '+T('segments')};footFn();
     chips();run();
+    if((st.stores||[]).some(function(x){return x.kind==='stock'}))$('labBtn').hidden=false;
     if(APP){$('libBtn').hidden=false;if(!st.rows)libOpen(true);else libPoll()}
   }
+  // ---- метки (Эльдар 30.11.2026): свои термины стока, программа учится на отмеченных кадрах и предлагает похожие ----
+  Object.assign(EN,{labDo:'Our own terms for the stock. Mark a few frames that show an object or an action, and the program finds similar ones across the whole stock. Confirm or reject: every mark teaches it more. Labels go straight into the search.'});
+  Object.assign(RU,{'Labels':'Метки','labDo':'Свои термины для стока. Отметьте несколько кадров с предметом или действием, программа найдёт похожие по всему стоку. Подтверждайте или отклоняйте: каждая отметка учит её дальше. Метки сразу попадают в поиск.',
+    'Objects':'Предметы','Who':'Кто в кадре','Actions':'Действия','+ Label':'+ Метка','Examples':'Примеры','Similar':'Похожие','All frames':'Все кадры','All folders':'Все папки',
+    'Save marks':'Сохранить отметки','Pick a first example: click a frame that shows it.':'Выберите первый пример: нажмите на кадр, где это есть.',
+    'Click: yes, again: no, again: unmarked. Then save.':'Нажатие: да, ещё раз: нет, ещё раз: без отметки. Потом сохраните.','Nothing similar yet.':'Похожих пока нет.',
+    'English name (search word)':'Название по-английски (слово для поиска)','Russian name':'Название по-русски','yes':'да','no':'нет','Remove this example?':'Убрать этот пример?','Choose a label on the left.':'Выберите метку.'});
+  var LB={terms:[],folders:[],cat:'subject',term:null,mode:'sim',folder:'',list:[],ex:[],pend:{}};
+  function labOpen(on){$('labp').hidden=!on;if(on){libShown=false;$('lib').hidden=true;labLoad()}}
+  $('labBtn').onclick=function(){labOpen($('labp').hidden)};
+  function jget(u){return fetch(SERVER+u).then(function(x){return x.json()})}
+  function jpost(u,b){return fetch(SERVER+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(x){return x.json()})}
+  function tname(t){return LANG==='ru'?t.ru:t.en}
+  function labLoad(){jget('/api/labels').then(function(d){LB.terms=d.terms;LB.folders=d.folders||[];labRender();if(LB.term)labWork()})}
+  function labTerm(){return LB.terms.filter(function(t){return t.id===LB.term})[0]}
+  function labRender(){
+    var cats=[['subject','Objects'],['who','Who'],['action','Actions']],h='<h3>'+T('Labels')+'</h3><div class="do">'+T('labDo')+'</div><div class="seg" style="margin-top:12px">';
+    cats.forEach(function(c){h+='<button data-lc="'+c[0]+'"'+(LB.cat===c[0]?' class="on"':'')+'>'+T(c[1])+'</button>'});
+    h+='</div><div class="lterms">';
+    LB.terms.filter(function(t){return t.cat===LB.cat}).forEach(function(t){h+='<button class="chip'+(LB.term===t.id?' on':'')+'" data-lt="'+esc(t.id)+'" title="'+esc(LANG==='ru'?t.en:t.ru)+'">'+esc(tname(t))+(t.yes?'<b>'+t.yes+'</b>':'')+'</button>'});
+    h+='<button class="ghost" data-la="add">'+T('+ Label')+'</button></div><div id="labwork"></div>';
+    $('labp').innerHTML=h;if(LB.term&&labTerm()&&labTerm().cat===LB.cat)labWork();else $('labwork').innerHTML='<p class="lhint">'+T('Choose a label on the left.')+'</p>';
+  }
+  function tile(x,state,score){var k=x.vid+':'+x.t;return '<div class="ltile'+(state?' '+state:'')+'" data-k="'+esc(k)+'" title="'+esc(x.name+' '+hms(x.t))+'"><img loading="lazy" src="'+SERVER+'/api/sec.jpg?vid='+encodeURIComponent(x.vid)+'&t='+x.t+'"><div class="c">'+esc((x.name||'').replace(/\.[^.]+$/,''))+' '+hms(x.t)+(score!=null?' · '+Math.round(score*100):'')+'</div></div>'}
+  function hms(t){t=Math.round(t||0);return (t/60|0)+':'+String(t%60).padStart(2,'0')}
+  function labWork(){
+    var t=labTerm();if(!t)return;var yes=0;
+    var go=function(list,ex){LB.list=list;LB.ex=ex||[];yes=LB.ex.filter(function(m){return m.ok}).length;if(!yes&&LB.mode==='sim')LB.mode='pick';
+      var h='<h4>'+esc(tname(t))+' <span class="en">'+esc(LANG==='ru'?t.en:t.ru)+'</span></h4>';
+      if(LB.ex.length){h+='<div class="sub2">'+T('Examples')+'</div><div class="ex">';LB.ex.forEach(function(m){h+=tile(m,m.ok?'yes':'no')});h+='</div>'}
+      h+='<div class="ltool"><div class="seg"><button data-lm="sim"'+(LB.mode==='sim'?' class="on"':'')+(yes?'':' disabled')+'>'+T('Similar')+'</button><button data-lm="pick"'+(LB.mode==='pick'?' class="on"':'')+'>'+T('All frames')+'</button></div>';
+      if(LB.mode==='pick'){h+='<select id="labfold"><option value="">'+T('All folders')+'</option>';LB.folders.forEach(function(f){h+='<option'+(LB.folder===f?' selected':'')+'>'+esc(f)+'</option>'});h+='</select>'}
+      var np=Object.keys(LB.pend).length;h+='<button class="'+(np?'':'ghost')+'" data-la="save"'+(np?'':' disabled')+'>'+T('Save marks')+(np?' ('+np+')':'')+'</button></div>';
+      h+='<p class="lhint">'+T(yes?'Click: yes, again: no, again: unmarked. Then save.':'Pick a first example: click a frame that shows it.')+'</p><div class="grid">';
+      var L=LB.mode==='sim'?LB.list:LB.browse||[];
+      if(!L.length)h+='<p class="lhint">'+T('Nothing similar yet.')+'</p>';
+      L.forEach(function(x){var p=LB.pend[x.vid+':'+x.t];h+=tile(x,p?(p.ok?'yes':'no'):'',LB.mode==='sim'?x.score:null)});
+      $('labwork').innerHTML=h+'</div>';
+      var sel=$('labfold');if(sel)sel.onchange=function(){LB.folder=sel.value;labWork()}};
+    if(LB.mode==='pick')jget('/api/labels/browse?folder='+encodeURIComponent(LB.folder)).then(function(b){LB.browse=b.list;jget('/api/labels/suggest?term='+encodeURIComponent(t.id)+'&k=0').then(function(d){go(LB.list,d.examples)})});
+    else jget('/api/labels/suggest?term='+encodeURIComponent(t.id)+'&k=80').then(function(d){go(d.list,d.examples)});
+  }
+  $('labp').onclick=function(e){var b=e.target.closest('[data-lc],[data-lt],[data-la],[data-lm],.ltile');if(!b)return;
+    if(b.dataset.lc){LB.cat=b.dataset.lc;labRender();return}
+    if(b.dataset.lt){LB.term=b.dataset.lt;LB.pend={};LB.mode='sim';labRender();return}
+    if(b.dataset.lm){LB.mode=b.dataset.lm;labWork();return}
+    if(b.dataset.la==='add'){var en=prompt(T('English name (search word)'));if(!en)return;var ru=prompt(T('Russian name'))||en;jpost('/api/labels/term',{en:en,ru:ru,cat:LB.cat}).then(function(){LB.term=en;labLoad()});return}
+    if(b.dataset.la==='save'){var items=Object.keys(LB.pend).map(function(k){return LB.pend[k]});jpost('/api/labels/mark',{term:LB.term,items:items}).then(function(){LB.pend={};LB.mode='sim';labLoad()});return}
+    if(b.classList.contains('ltile')){var k=b.dataset.k,i=k.lastIndexOf(':'),vid=k.slice(0,i),tt=+k.slice(i+1);
+      if(b.closest('.ex')){if(confirm(T('Remove this example?')))jpost('/api/labels/mark',{term:LB.term,items:[{vid:vid,t:tt,ok:null}]}).then(labLoad);return}
+      var p=LB.pend[k];if(!p)LB.pend[k]={vid:vid,t:tt,ok:true};else if(p.ok)p.ok=false;else delete LB.pend[k];
+      b.className='ltile'+(LB.pend[k]?(LB.pend[k].ok?' yes':' no'):'');
+      var sb=$('labwork').querySelector('[data-la="save"]'),np=Object.keys(LB.pend).length;if(sb){sb.disabled=!np;sb.className=np?'':'ghost';sb.textContent=T('Save marks')+(np?' ('+np+')':'')}}};
   // ---- библиотека видео (только в приложении): добавить папки/файлы, ход анализа, найти перемещённые ----
   var LIBS=null,libT=null,libShown=false,libDone=-1,libRoots=null;
-  function libOpen(on){libShown=on;$('lib').hidden=!on;if(on)libPoll()}
+  function libOpen(on){libShown=on;$('lib').hidden=!on;if(on){$('labp').hidden=true;libPoll()}}
   $('libBtn').onclick=function(){libOpen(!libShown)};
   function post(a,b){return fetch(SERVER+'/api/library/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(x){return x.json()})}
   function libPoll(){clearTimeout(libT);fetch(SERVER+'/api/library').then(function(x){return x.json()}).then(function(d){
