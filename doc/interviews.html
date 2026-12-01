@@ -416,7 +416,7 @@
     var ac=!arch?'--cat-3':(r.kind==='shot'?'--cat-5':'--cat-4');
     var body='<div>'+
       '<div class="who">'+(r.kind==='shot'?'<span class="label src-img">'+T('Text on screen')+'</span>':'<span class="label">'+T('Sound')+'</span>')+'<h3>'+esc(r.person)+'</h3>'+(r.who&&r.who!==r.person?'<span class="s">'+T('speaking:')+' '+esc(r.who)+'</span>':'')+(sem!=null&&!serverMode?'<span class="sim">'+Math.round(sem*100)+'</span>':'')+'<span class="d">'+esc(r.date||'')+'</span></div>'+
-      '<div class="q">'+(r.kind==='shot'?highlight(r.ocr||'',ts):c.h)+'</div>'+
+      '<div class="q">'+(r.kind==='shot'?highlight(r.ocr||r.text||'',ts):c.h)+'</div>'+
       (ru?'<div class="ru"'+(showRu?'':' hidden')+'>'+ru+'</div>':'')+
       '<div class="where">'+w+'</div></div>';
     // главное действие карточки — внизу: сначала мелкие, в конце «Смотреть» и «Открыть папку»
