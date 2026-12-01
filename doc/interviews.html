@@ -99,7 +99,7 @@
   .lab .lhint,.lab .sub2{font-size:12px;color:var(--muted);margin:10px 0 0}.lab .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:62vh;overflow:auto}
   .lab .ltile{position:relative;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#000}.lab .ltile img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
   .lab .ltile .c{font:400 10px var(--mono);color:var(--muted);padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b0b11}
-  .lab .ltile.yes{border-color:#3ecf6e;box-shadow:0 0 10px -3px #3ecf6e}.lab .ltile.no{border-color:#ff5a5a;opacity:.5}.lab .ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lab .ex .ltile{width:110px}
+  .lab .ltile.yes{border-color:#3ecf6e;box-shadow:0 0 10px -3px #3ecf6e}.lab .ltile.no{border-color:#ff5a5a;opacity:.5}.lab .ltile.yes::after,.lab .ltile.no::after{position:absolute;top:6px;left:6px;font:600 11px var(--body);padding:2px 8px;border-radius:999px;color:#fff}.lab .ltile.yes::after{content:var(--yes);background:#2a9d55}.lab .ltile.no::after{content:var(--no);background:#c94343;opacity:1}.lab .ltile.no{opacity:.65}.lab .ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lab .ex .ltile{width:110px}
     .lib .lrow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
   .lib .lrow .n{font-size:14px;color:var(--ink);word-break:break-all}
   .lib .lrow .p{grid-column:1;font:400 11px var(--mono);color:var(--muted-dim);word-break:break-all}
@@ -602,8 +602,8 @@
   Object.assign(RU,{'Labels':'Метки','labDo':'Свои термины для стока. Отметьте несколько кадров с предметом или действием, программа найдёт похожие по всему стоку. Подтверждайте или отклоняйте: каждая отметка учит её дальше. Метки сразу попадают в поиск.',
     'Objects':'Предметы','Who':'Кто в кадре','Actions':'Действия','+ Label':'+ Метка','Examples':'Примеры','Similar':'Похожие','All frames':'Все кадры','All folders':'Все папки',
     'Save marks':'Сохранить отметки','Pick a first example: click a frame that shows it.':'Выберите первый пример: нажмите на кадр, где это есть.',
-    'Click: yes, again: no, again: unmarked. Then save.':'Нажатие: да, ещё раз: нет, ещё раз: без отметки. Потом сохраните.','Nothing similar yet.':'Похожих пока нет.',
-    'English name (search word)':'Название по-английски (слово для поиска)','Russian name':'Название по-русски','yes':'да','no':'нет','Remove this example?':'Убрать этот пример?','Choose a label on the left.':'Выберите метку.'});
+    'Click: yes, again: no, again: unmarked. Then save.':'Нажмите на кадр, где это есть: «✓ да». Ещё раз: «✗ нет», для кадров, где этого нет. Третий раз снимает отметку. Потом «Сохранить отметки».','Nothing similar yet.':'Похожих пока нет.',
+    'English name (search word)':'Название по-английски (слово для поиска)','Russian name':'Название по-русски','yes':'да','no':'нет','Remove this example?':'Убрать этот пример?','Choose a label on the left.':'Выберите метку.'});applyLang();
   var LB={terms:[],folders:[],cat:'subject',term:null,mode:'sim',folder:'',list:[],ex:[],pend:{}};
   function labOpen(on){$('labp').hidden=!on;if(on){libShown=false;$('lib').hidden=true;labLoad()}}
   $('labBtn').onclick=function(){labOpen($('labp').hidden)};
@@ -612,7 +612,7 @@
   function tname(t){return LANG==='ru'?t.ru:t.en}
   function labLoad(){jget('/api/labels').then(function(d){LB.terms=d.terms;LB.folders=d.folders||[];labRender();if(LB.term)labWork()})}
   function labTerm(){return LB.terms.filter(function(t){return t.id===LB.term})[0]}
-  function labRender(){
+  function labRender(){$('labp').style.setProperty('--yes','"✓ '+T('yes')+'"');$('labp').style.setProperty('--no','"✗ '+T('no')+'"');
     var cats=[['subject','Objects'],['who','Who'],['action','Actions']],h='<h3>'+T('Labels')+'</h3><div class="do">'+T('labDo')+'</div><div class="seg" style="margin-top:12px">';
     cats.forEach(function(c){h+='<button data-lc="'+c[0]+'"'+(LB.cat===c[0]?' class="on"':'')+'>'+T(c[1])+'</button>'});
     h+='</div><div class="lterms">';
