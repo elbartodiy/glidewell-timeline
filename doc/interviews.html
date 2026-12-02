@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="filmdesk/filmdesk.css">
 <style>
   /* Finder поверх Film Desk (filmdesk.css): здесь только то, чего в ките нет — строка поиска, фильтры, карточка результата, кадры. */
-  .search{position:sticky;top:96px;z-index:30;margin:0 -12px;padding:10px 12px 12px;border-radius:0 0 16px 16px;background:rgba(11,11,17,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  /* page = Film Desk's layout (02.12.2026): the footer sits at the window bottom when content is short, right after it when long */
+  body{display:flex;flex-direction:column;min-height:100vh}main{flex:1 0 auto;width:100%}footer{flex:none;margin-top:28px;padding:14px 0 16px;border-top:1px solid rgba(255,255,255,.09);background:linear-gradient(transparent,rgba(234,0,41,.04))}.madeby img{height:20px}
+  .search{position:sticky;top:96px;z-index:30;margin:0 -12px;padding:10px 12px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   @media(max-width:820px){.search{top:0}}
-  .qbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:var(--r-input);padding:0 14px 0 16px}
+  .qbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-input);padding:0 14px 0 16px}
   .qbox:focus-within{border-color:var(--muted)}
   .qbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 17px/1.2 var(--body);padding:15px 0;border-radius:0}
   .qbox input::placeholder{color:var(--muted-dim)}
