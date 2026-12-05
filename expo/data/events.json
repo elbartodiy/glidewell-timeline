@@ -1,57 +1,8 @@
 {
- "updated": "2026-12-04T20:53:55+00:00",
+ "updated": "2026-12-05T07:50:43+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 81,
+ "count": 78,
  "events": [
-  {
-   "title": "Effective and Practical Implant Overdentures",
-   "from": "2026-12-04",
-   "to": "2026-12-05",
-   "city": "Irvine, CA",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Raymond Choi"
-   ],
-   "duration": "Two Days",
-   "price": "795.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/effective-and-practical-implant-overdentures?variant=67836897100140"
-  },
-  {
-   "title": "Incorporating Digital Dentistry and Aligner Therapy",
-   "from": "2026-12-04",
-   "to": "2026-12-04",
-   "city": "Nashville, TN",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
-   ],
-   "duration": "One Day",
-   "price": "595.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/incorporating-aligner-therapy-and-cad-cam-dentistry?variant=52759892787564"
-  },
-  {
-   "title": "All-on-X Fundamentals: Modern Full-Arch Workflow",
-   "from": "2026-12-04",
-   "to": "2026-12-05",
-   "city": "Raleigh, NC",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Bushra Imam",
-    "Dr. Paresh B. Patel",
-    "Dr. Taylor Manalili"
-   ],
-   "duration": "Two Days",
-   "price": "1295.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/all-on-x-fundamentals-modern-full-arch-workflow-start-to-finish-techniques-for-predictable-fixed-implant-restorations?variant=53730165195116"
-  },
   {
    "title": "All-on-X Fundamentals: Modern Full-Arch Workflow",
    "from": "2026-12-11",
