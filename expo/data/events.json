@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T03:04:15+00:00",
+ "updated": "2026-12-10T22:48:15+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 78,
+ "count": 77,
  "events": [
   {
    "title": "All-on-X Fundamentals: Modern Full-Arch Workflow",
@@ -843,7 +843,7 @@
    "title": "Esthetic Techniques with Anterior Crowns and Veneers",
    "from": "2027-09-17",
    "to": "2027-09-17",
-   "city": "Raleigh, NC",
+   "city": "Louisville, KY",
    "kind": "Live course",
    "instructors": [
     "Dr. Danielle Brown"
@@ -854,26 +854,10 @@
    "url": "https://glidewelldirect.com/products/esthetic-techniques-with-anterior-crowns-and-veneers?variant=67808548946284"
   },
   {
-   "title": "Esthetic Techniques with Anterior Crowns, Facial Esthetics with Injectable Neuromodulators",
-   "from": "2027-09-17",
-   "to": "2027-09-18",
-   "city": "Raleigh, NC",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Danielle Brown",
-    "Dr. Mary Shields",
-    "Dr. Sarah Belderes"
-   ],
-   "duration": "One Day",
-   "price": "1090.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/esthetic-techniques-with-anterior-crowns-facial-esthetics-with-injectable-neuromodulators?variant=68159754568044"
-  },
-  {
    "title": "Facial Esthetics with Injectable Neuromodulators",
    "from": "2027-09-18",
    "to": "2027-09-18",
-   "city": "Raleigh, NC",
+   "city": "Louisville, KY",
    "kind": "Live course",
    "instructors": [
     "Dr. Mary Shields",
