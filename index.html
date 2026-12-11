@@ -97,6 +97,8 @@
       <ul>
         <li><a href="doc/interviews.html">Поиск по архиву</a><em>интервью и видеоархив компании</em></li>
         <li><a href="doc/film.html">Фильм</a><em>For the Sake of Smiles</em></li>
+        <li id="frames-link" style="background:#ffe14d;outline:3px solid #e03a1e;padding:6px 8px;border-radius:4px"><span style="color:#e03a1e;font-weight:700;font-size:1.3em">➜ </span><a href="file:///Users/eldar.asanov/Desktop/Glidewell%20early%20labs%20-%20references/master/_notes/viewer.html" style="font-weight:700">Кадры 1969–1984</a><em>просмотрщик master, открывается только на этом Mac</em></li>
+        <li id="photos-link" style="background:#ffe14d;outline:3px solid #e03a1e;padding:6px 8px;border-radius:4px"><span style="color:#e03a1e;font-weight:700;font-size:1.3em">➜ </span><a href="file:///Volumes/Extreme%20SSD/Documentary%20Glidewell/Original%20photography/Jim_ConstantChange_Book_Photos/PHOTO_VIEWER.html" style="font-weight:700">Фото архива Джима</a><em>253 фото с описаниями и семейное древо, открывается только на этом Mac (диск Extreme SSD)</em></li>
         <li><a href="doc/schedule.html">График съёмок</a><em>выбор слота</em></li>
         <li><a href="doc/cast-results.html">Кастинг</a><em>результаты опроса</em></li>
         <li><a href="doc/activations.html">Активации</a><em>за пределами фильма</em></li>
@@ -145,3 +147,15 @@
     <p>Материал зала — в <code>expo/Artefacts/</code>, скрипты резки — в <code>expo/qa/</code>.</p>
   </footer>
 </main>
+<script>
+/* local links (file://) on the online page: the browser will not open a computer file from an internet page,
+   so the click copies the address and says where to paste it; opened from this Mac as a file, they just open */
+document.querySelectorAll('a[href^="file:"]').forEach(a => a.addEventListener('click', e => {
+  if (location.protocol === 'file:') return;
+  e.preventDefault();
+  const li = a.closest('li'); let n = li.querySelector('.local-hint');
+  if (!n) { n = document.createElement('div'); n.className = 'local-hint'; n.style.cssText = 'margin-top:6px;font-size:.9em;color:#e03a1e;font-weight:600'; li.appendChild(n); }
+  const done = ok => n.textContent = ok ? 'Адрес скопирован: открой новую вкладку (⌘T), вставь (⌘V) и нажми Enter.' : 'Скопируй адрес и вставь в новую вкладку: ' + a.href;
+  (navigator.clipboard ? navigator.clipboard.writeText(a.href).then(() => done(true), () => done(false)) : done(false));
+}));
+</script>
