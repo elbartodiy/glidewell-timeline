@@ -6332,7 +6332,14 @@ function startFilm(){
 function filmArrived(ms){
   const v = WELCOME_TV.v, t0 = performance.now();
   return new Promise(res => {
-    const ok = () => v && v.readyState >= 2 && v.videoWidth > 0;
+    /* iPhone / iPad (Eldar, 10.12.2026: the hall on his phone stopped on
+       «Files missing: 1»): iOS Safari does not fetch video data until a touch,
+       so a film that is perfectly fine never gets its first frame and the gate
+       timed out. There the film counts as arrived once its size is known
+       (file found and readable, readyState 1); everywhere else — the panel,
+       the Windows kiosk — the strict first-frame rule stands. */
+    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const ok = () => v && v.videoWidth > 0 && v.readyState >= (IOS ? 1 : 2);
     if (ok()) return res(true);
     const iv = setInterval(() => {
       if (ok()){ clearInterval(iv); res(true); }
@@ -29417,7 +29424,9 @@ function haltNoPictures(miss){
     + 'font-family:Georgia,serif;padding:0 8vw;z-index:99999';
   d.innerHTML = '<div style="font-size:26px;letter-spacing:.02em">The hall\u2019s files could not be loaded.</div>'
     + '<div style="font-size:15px;opacity:.7;line-height:1.5">Open expo.html from the Glidewell_Expo folder,<br>'
-    + 'with its assets and media folders next to it. Files missing: ' + miss.length + '.</div>';
+    + 'with its assets and media folders next to it. Files missing: ' + miss.length
+    /* name them on the screen (Eldar, 10.12.2026: a phone has no console) */
+    + (miss.length ? ' (' + miss.slice(0, 4).map(m => String(m).replace(/[<>&]/g, '')).join(', ') + (miss.length > 4 ? ', \u2026' : '') + ')' : '') + '.</div>';
   document.body.appendChild(d);
 }
 async function boot(){
