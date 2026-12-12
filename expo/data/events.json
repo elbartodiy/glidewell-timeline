@@ -1,24 +1,8 @@
 {
- "updated": "2026-12-11T15:10:01+00:00",
+ "updated": "2026-12-12T09:37:00+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 77,
+ "count": 76,
  "events": [
-  {
-   "title": "All-on-X Fundamentals: Modern Full-Arch Workflow",
-   "from": "2026-12-11",
-   "to": "2026-12-12",
-   "city": "Irvine, CA",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Bushra Imam",
-    "Dr. Paresh B. Patel",
-    "Dr. Taylor Manalili"
-   ],
-   "duration": "Two Days",
-   "price": "1295.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/all-on-x-fundamentals-modern-full-arch-workflow-start-to-finish-techniques-for-predictable-fixed-implant-restorations?variant=67836895691116"
-  },
   {
    "title": "Surgical Placement of Dental Implants: A Restorative-Driven Approach",
    "from": "2027-02-12",
