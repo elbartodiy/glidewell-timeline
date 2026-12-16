@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T13:58:44+00:00",
+ "updated": "2026-12-16T08:36:24+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 76,
+ "count": 73,
  "events": [
   {
    "title": "Surgical Placement of Dental Implants: A Restorative-Driven Approach",
@@ -246,21 +246,6 @@
    "url": "https://glidewelldirect.com/products/facial-esthetics-with-injectable-neuromodulators-glidewell-in-partnership-with-jeuveau?variant=67808928530796"
   },
   {
-   "title": "The Digital Implant Blueprint: From Restorative-Driven Planning to Chairside Provisionalization",
-   "from": "2027-04-16",
-   "to": "2027-04-17",
-   "city": "Irvine, CA",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Bushra Imam",
-    "Dr. Isaac Tawil"
-   ],
-   "duration": "Two Days",
-   "price": "795.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/the-digital-implant-blueprint-from-restorative-driven-planning-to-chairside-provisionalization?variant=68139962794348"
-  },
-  {
    "title": "Fixed Implant Prosthetics: From Single Unit to Full Arch",
    "from": "2027-05-14",
    "to": "2027-05-15",
@@ -400,21 +385,6 @@
    "price": "595.00",
    "open": true,
    "url": "https://glidewelldirect.com/products/incorporating-aligner-therapy-and-cad-cam-dentistry?variant=67808927744364"
-  },
-  {
-   "title": "Tooth Out, Implant In: The Immediate Implant Playbook for General Dentists",
-   "from": "2027-06-16",
-   "to": "2027-06-16",
-   "city": "Raleigh, NC",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Clark Oakey",
-    "Dr. Jay Oakey"
-   ],
-   "duration": "One Day",
-   "price": "595.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/tooth-out-implant-in-the-immediate-implant-playbook-for-general-dentists?variant=68095814435180"
   },
   {
    "title": "Implant Surgery, Aligner Therapy and CAD/CAM Dentistry",
@@ -990,20 +960,6 @@
    "price": "595.00",
    "open": true,
    "url": "https://glidewelldirect.com/products/incorporating-aligner-therapy-and-cad-cam-dentistry?variant=67808928137580"
-  },
-  {
-   "title": "Surgical Placement of Dental Implants: A Restorative-Driven Approach",
-   "from": "2027-10-08",
-   "to": "2027-10-09",
-   "city": "Raleigh, NC",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Timothy Kosinski"
-   ],
-   "duration": "Two Days",
-   "price": "795.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/surgical-placement-of-dental-implants-a-restorative-driven-approach?variant=67808926826860"
   },
   {
    "title": "Implant Surgery: A Comprehensive Review Utilizing Freehand and Guided Techniques",
