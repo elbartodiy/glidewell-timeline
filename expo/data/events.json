@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T22:01:29+00:00",
+ "updated": "2026-12-19T05:15:34+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 73,
+ "count": 71,
  "events": [
   {
    "title": "Surgical Placement of Dental Implants: A Restorative-Driven Approach",
@@ -316,42 +316,6 @@
    "price": "1295.00",
    "open": true,
    "url": "https://glidewelldirect.com/products/all-on-x-advanced?variant=67836896051564"
-  },
-  {
-   "title": "Techniques for Predictable Implant Surgery",
-   "from": "2027-06-11",
-   "to": "2027-06-11",
-   "city": "Chicago, IL",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Paresh B. Patel",
-    "Dr. Timothy Kosinski"
-   ],
-   "duration": "One Day",
-   "price": "695.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/techniques-for-predictable-implant-surgery?variant=67808927383916"
-  },
-  {
-   "title": "Implant Surgery, Aligner Therapy and CAD/CAM Dentistry",
-   "from": "2027-06-11",
-   "to": "2027-06-12",
-   "city": "Chicago, IL",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
-    "Dr. Timothy Kosinski"
-   ],
-   "duration": "Two Days",
-   "price": "1190.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/implant-surgery-aligner-therapy-and-cad-cam-dentistry?variant=67836908568940"
   },
   {
    "title": "Dental Sleep Medicine: Snoring and Sleep Apnea Treatment Made Easy",
