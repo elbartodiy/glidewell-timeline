@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:43:45+00:00",
+ "updated": "2026-12-21T15:26:07+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
  "count": 71,
  "events": [
@@ -167,13 +167,7 @@
    "city": "Dallas, TX",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -218,12 +212,8 @@
    "city": "Dallas, TX",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -338,12 +328,8 @@
    "city": "Chicago, IL",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -357,13 +343,7 @@
    "city": "DC Metro",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -423,12 +403,8 @@
    "city": "DC Metro",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -540,13 +516,7 @@
    "city": "Orlando, FL",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -561,12 +531,8 @@
    "city": "Orlando, FL",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -625,13 +591,7 @@
    "city": "Philadelphia, PA",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -660,12 +620,8 @@
    "city": "Philadelphia, PA",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -724,13 +680,7 @@
    "city": "Las Vegas, NV",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -745,12 +695,8 @@
    "city": "Las Vegas, NV",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -808,13 +754,7 @@
    "city": "Boston, MA",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -844,12 +784,8 @@
    "city": "Boston, MA",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -878,13 +814,7 @@
    "city": "Houston, TX",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -913,12 +843,8 @@
    "city": "Houston, TX",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
@@ -1017,13 +943,7 @@
    "city": "Nashville, TN",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
-    "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
     "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi",
-    "Dr. Paresh B. Patel",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -1068,12 +988,8 @@
    "city": "Nashville, TN",
    "kind": "Live course",
    "instructors": [
-    "Dr. Arvind Petrie",
     "Dr. Ben Miraglia",
-    "Dr. Danielle Brown",
-    "Dr. Darshan Patel",
-    "Dr. Jinny Bender",
-    "Dr. Justin Chi"
+    "Dr. Jon Caulfield"
    ],
    "duration": "One Day",
    "price": "595.00",
