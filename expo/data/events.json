@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T15:26:07+00:00",
+ "updated": "2026-12-22T00:38:48+00:00",
  "source": "https://glidewelldirect.com/collections/education/products.json?limit=250",
- "count": 71,
+ "count": 70,
  "events": [
   {
    "title": "Surgical Placement of Dental Implants: A Restorative-Driven Approach",
@@ -167,7 +167,9 @@
    "city": "Dallas, TX",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -322,28 +324,15 @@
    "url": "https://glidewelldirect.com/products/dental-sleep-medicine-treating-patients-with-sleep-related-disordered-breathing?variant=67808926990700"
   },
   {
-   "title": "Incorporating Digital Dentistry and Aligner Therapy",
-   "from": "2027-06-12",
-   "to": "2027-06-12",
-   "city": "Chicago, IL",
-   "kind": "Live course",
-   "instructors": [
-    "Dr. Ben Miraglia",
-    "Dr. Jon Caulfield"
-   ],
-   "duration": "One Day",
-   "price": "595.00",
-   "open": true,
-   "url": "https://glidewelldirect.com/products/incorporating-aligner-therapy-and-cad-cam-dentistry?variant=67808927744364"
-  },
-  {
    "title": "Implant Surgery, Aligner Therapy and CAD/CAM Dentistry",
    "from": "2027-06-25",
    "to": "2027-06-26",
    "city": "DC Metro",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -516,7 +505,9 @@
    "city": "Orlando, FL",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -591,7 +582,9 @@
    "city": "Philadelphia, PA",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -680,7 +673,9 @@
    "city": "Las Vegas, NV",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -754,7 +749,9 @@
    "city": "Boston, MA",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -814,7 +811,9 @@
    "city": "Houston, TX",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
@@ -943,7 +942,9 @@
    "city": "Nashville, TN",
    "kind": "Live course",
    "instructors": [
+    "Dr. Ben Miraglia",
     "Dr. Darshan Patel",
+    "Dr. Jon Caulfield",
     "Dr. Timothy Kosinski"
    ],
    "duration": "Two Days",
